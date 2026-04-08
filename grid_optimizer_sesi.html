@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;-webkit-font-smoothing:antialiased;background:#0d0d18;color:#fff}
+
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(80px)}
+.b1{width:650px;height:650px;top:-180px;left:-80px;background:rgba(100,40,255,0.5);animation:m1 13s ease-in-out infinite alternate}
+.b2{width:550px;height:550px;bottom:-130px;right:-80px;background:rgba(0,170,90,0.42);animation:m2 10s ease-in-out infinite alternate}
+.b3{width:480px;height:480px;top:25%;right:5%;background:rgba(255,30,100,0.32);animation:m3 15s ease-in-out infinite alternate}
+.b4{width:380px;height:380px;bottom:8%;left:18%;background:rgba(0,110,255,0.35);animation:m4 8s ease-in-out infinite alternate}
+@keyframes m1{0%{transform:translate(0,0)}100%{transform:translate(100px,70px)}}
+@keyframes m2{0%{transform:translate(0,0)}100%{transform:translate(-80px,-55px)}}
+@keyframes m3{0%{transform:translate(0,0)}100%{transform:translate(-60px,80px)}}
+@keyframes m4{0%{transform:translate(0,0)}100%{transform:translate(70px,-45px)}}
+
+.page{position:relative;z-index:1;padding:22px}
+
+.card{background:rgba(255,255,255,0.065);border-radius:26px;border:1px solid rgba(255,255,255,0.13);box-shadow:0 1px 0 rgba(255,255,255,0.17) inset,0 -1px 0 rgba(0,0,0,0.22) inset,0 24px 60px rgba(0,0,0,0.55);backdrop-filter:blur(44px) saturate(160%);-webkit-backdrop-filter:blur(44px) saturate(160%);overflow:hidden;position:relative}
+.card::before{content:'';position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),rgba(255,255,255,0.72),rgba(255,255,255,0.5),transparent);z-index:2;pointer-events:none}
+
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 17px;border-bottom:1px solid rgba(255,255,255,0.07);gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-ico{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,rgba(100,40,255,0.85),rgba(200,25,120,0.85));border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 18px rgba(100,40,255,0.45),0 1px 0 rgba(255,255,255,0.2) inset;display:flex;align-items:center;justify-content:center;font-size:19px;animation:ipulse 4s ease-in-out infinite}
+@keyframes ipulse{0%,100%{box-shadow:0 4px 18px rgba(100,40,255,0.4),0 1px 0 rgba(255,255,255,0.2) inset}50%{box-shadow:0 4px 32px rgba(100,40,255,0.72),0 1px 0 rgba(255,255,255,0.25) inset}}
+.logo-name{font-size:15px;font-weight:600;color:rgba(255,255,255,0.94);letter-spacing:-0.2px}
+.logo-sub{font-size:11px;color:rgba(255,255,255,0.33);margin-top:1px}
+
+.playbtn{display:flex;align-items:center;gap:7px;padding:9px 17px;border-radius:980px;font-family:inherit;font-size:13px;font-weight:500;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.87);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.3),0 1px 0 rgba(255,255,255,0.1) inset;transition:all .18s ease;white-space:nowrap;position:relative;overflow:hidden}
+.playbtn::after{content:'';position:absolute;top:0;left:-120%;width:70%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);transition:left .45s ease}
+.playbtn:hover::after{left:140%}
+.playbtn:hover{background:rgba(255,255,255,0.13);transform:translateY(-1px)}
+.playbtn:active{transform:scale(0.97)}
+.playbtn.halt{background:rgba(255,60,50,0.14);border-color:rgba(255,60,50,0.28);color:#ff6b63}
+
+.rdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;transition:all .3s}
+.rd-i{background:#30d158;box-shadow:0 0 7px #30d158}
+.rd-r{background:#ff453a;box-shadow:0 0 7px #ff453a;animation:blink .75s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.12}}
+
+.spill{margin:10px 22px 13px;padding:9px 15px;border-radius:11px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;transition:all .35s ease;position:relative;z-index:2}
+.sp-s{background:rgba(48,209,88,0.1);border:1px solid rgba(48,209,88,0.22);color:#30d158}
+.sp-w{background:rgba(255,159,10,0.1);border:1px solid rgba(255,159,10,0.24);color:#ff9f0a}
+.sp-b{background:rgba(255,69,58,0.1);border:1px solid rgba(255,69,58,0.24);color:#ff453a;animation:blink .9s infinite}
+.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sds{background:#30d158;box-shadow:0 0 6px #30d158}
+.sdw{background:#ff9f0a;box-shadow:0 0 6px #ff9f0a;animation:blink .7s infinite}
+.sdb{background:#ff453a;box-shadow:0 0 6px #ff453a;animation:blink .4s infinite}
+
+.body{display:grid;grid-template-columns:230px 1fr;position:relative;z-index:2;padding-bottom:22px}
+.lcol{padding:14px 16px;border-right:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:18px}
+.rcol{padding:14px 16px;display:flex;flex-direction:column;gap:11px}
+
+.sec-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,0.27);margin-bottom:6px}
+
+.wbtn{display:flex;align-items:center;gap:8px;width:100%;padding:9px 11px;border-radius:10px;font-family:inherit;font-size:13px;font-weight:400;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.38);cursor:pointer;transition:all .16s ease;text-align:left;margin-bottom:4px}
+.wbtn:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.68);transform:translateX(2px)}
+.wb-sun.on{background:rgba(255,214,10,0.1);border-color:rgba(255,214,10,0.3);color:#ffd60a;font-weight:500}
+.wb-cloud.on{background:rgba(10,132,255,0.1);border-color:rgba(10,132,255,0.27);color:#4da6ff;font-weight:500}
+.wb-storm.on{background:rgba(94,92,230,0.12);border-color:rgba(130,100,255,0.3);color:#a78bff;font-weight:500}
+
+.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.evbtn{padding:8px 4px;border-radius:9px;font-family:inherit;font-size:11px;font-weight:500;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.36);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;transition:all .16s ease}
+.evbtn:hover{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.65)}
+.evbtn.on-n{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:rgba(255,255,255,0.84)}
+.evbtn.on-c{background:rgba(255,214,10,0.1);border-color:rgba(255,214,10,0.27);color:#ffd60a}
+.evbtn.on-d{background:rgba(255,45,85,0.1);border-color:rgba(255,45,85,0.24);color:#ff375f}
+.evbtn.on-f{background:rgba(94,92,230,0.1);border-color:rgba(130,100,255,0.24);color:#a78bff}
+
+.timebox{margin-top:auto;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:15px;padding:13px 15px;position:relative}
+.timebox::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.28),transparent)}
+.tlbl{font-size:10px;color:rgba(255,255,255,0.27);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.tval{font-size:38px;font-weight:700;letter-spacing:-1.5px;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1;text-shadow:0 0 22px rgba(180,140,255,0.42)}
+
+.ctile{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:17px;padding:12px 14px;position:relative}
+.ctile::before{content:'';position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);pointer-events:none}
+.ch-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ch-ttl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.27)}
+.legend{display:flex;gap:12px}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(255,255,255,0.38)}
+.leg-line{width:14px;height:2px;border-radius:2px}
+
+.mets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.met{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:13px;padding:11px 12px;position:relative;overflow:hidden}
+.met::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent)}
+.mlbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.27);margin-bottom:4px}
+.mval{font-size:22px;font-weight:700;letter-spacing:-0.4px;font-variant-numeric:tabular-nums;line-height:1;transition:color .3s}
+.mv-d{color:#ff375f;text-shadow:0 0 16px rgba(255,55,95,0.4)}
+.mv-s{color:#30d158;text-shadow:0 0 16px rgba(48,209,88,0.4)}
+.mv-ok{color:rgba(255,255,255,0.3)}
+.mv-wn{color:#ff9f0a;text-shadow:0 0 16px rgba(255,159,10,0.38)}
+.mv-bd{color:#ff453a;text-shadow:0 0 16px rgba(255,69,58,0.4)}
+
+/* ── CONTROL TILE ── */
+.ctrl{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:17px;padding:14px 16px;position:relative;overflow:hidden}
+.ctrl::before{content:'';position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);pointer-events:none}
+.ctrl-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ctrl-ttl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.27)}
+.togrow{display:flex;align-items:center;gap:7px}
+.toglbl{font-size:12px;color:rgba(255,255,255,0.31)}
+.tog{width:44px;height:24px;border-radius:12px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1);cursor:pointer;position:relative;transition:all .3s cubic-bezier(.4,0,.2,1);box-shadow:inset 0 2px 4px rgba(0,0,0,0.35);flex-shrink:0}
+.tog.on{background:rgba(48,209,88,0.7);border-color:rgba(48,209,88,0.33);box-shadow:0 0 14px rgba(48,209,88,0.22),inset 0 1px 0 rgba(255,255,255,0.18)}
+.tog-t{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 2px 6px rgba(0,0,0,0.45);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+.tog.on .tog-t{transform:translateX(20px)}
+
+.sup-row{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;font-weight:500}
+.sr-d{color:#ff375f}.sr-s{color:#30d158}
+
+/* mismatch bar */
+.bar-row{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,0.23);margin-bottom:5px}
+.bar-track{height:3px;border-radius:100px;background:rgba(255,255,255,0.07);overflow:hidden;margin-bottom:14px}
+.bar-fill{height:100%;border-radius:100px;transition:width .3s ease,background .3s ease}
+
+/* ── SLIDER WITH SCALE ── */
+.slider-wrap{position:relative;padding-bottom:22px;margin-bottom:4px}
+
+input[type=range].sl{
+  -webkit-appearance:none;width:100%;height:4px;border-radius:100px;
+  background:rgba(255,255,255,0.1);outline:none;border:none;cursor:pointer;
+  display:block;position:relative;z-index:2;
+}
+input[type=range].sl::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:white;border:1px solid rgba(0,0,0,0.14);box-shadow:0 2px 8px rgba(0,0,0,0.45),0 1px 0 rgba(255,255,255,0.35) inset;cursor:pointer;transition:transform .12s ease}
+input[type=range].sl::-webkit-slider-thumb:hover{transform:scale(1.13);box-shadow:0 3px 14px rgba(0,0,0,0.5),0 0 0 4px rgba(255,255,255,0.07),0 1px 0 rgba(255,255,255,0.4) inset}
+input[type=range].sl:disabled::-webkit-slider-thumb{background:rgba(150,150,160,0.3);box-shadow:none;transform:none}
+
+/* scale ticks below slider */
+.scale{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 2px}
+.scale-item{display:flex;flex-direction:column;align-items:center;gap:3px}
+.scale-tick{width:1px;height:5px;background:rgba(255,255,255,0.18);border-radius:1px}
+.scale-lbl{font-size:9px;color:rgba(255,255,255,0.25);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* demand marker line on slider */
+.demand-marker{position:absolute;top:-6px;width:2px;height:16px;background:#ff375f;border-radius:1px;opacity:0.7;z-index:1;pointer-events:none;transition:left .15s ease}
+.demand-marker::after{content:'REQ';position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:#ff375f;white-space:nowrap;letter-spacing:.05em;font-weight:600}
+
+.sl-hint{font-size:11px;color:rgba(255,255,255,0.19);text-align:center;margin-top:2px}
+
+/* ── AI OVERLAY — now with dismiss ── */
+.ai-ovl{position:absolute;inset:0;border-radius:17px;background:rgba(8,8,20,0.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(255,255,255,0.08);animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.ai-ovl::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.26),transparent)}
+.ai-ico{font-size:28px;animation:hue 5s linear infinite}
+@keyframes hue{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+.ai-badge{display:flex;align-items:center;gap:7px;background:rgba(48,209,88,0.1);border:1px solid rgba(48,209,88,0.24);border-radius:980px;padding:7px 15px;font-size:12px;font-weight:600;color:#30d158}
+.ai-sub{font-size:11px;color:rgba(255,255,255,0.3)}
+
+/* dismiss button */
+.ai-dismiss{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 16px;border-radius:980px;
+  font-family:inherit;font-size:12px;font-weight:500;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.6);
+  cursor:pointer;
+  transition:all .16s ease;
+  margin-top:4px;
+}
+.ai-dismiss:hover{background:rgba(255,255,255,0.13);color:rgba(255,255,255,0.9);border-color:rgba(255,255,255,0.25)}
+.ai-dismiss:active{transform:scale(0.97)}
+</style>
+</head>
+<body>
+<div class="bg">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="blob b3"></div><div class="blob b4"></div>
+</div>
+
+<div class="page">
+ <div class="card">
+
+  <div class="hdr">
+   <div class="logo">
+    <div class="logo-ico">⚡</div>
+    <div>
+     <div class="logo-name">Grid Optimizer</div>
+     <div class="logo-sub">Real-time balancing · Chennai</div>
+    </div>
+   </div>
+   <button class="playbtn" id="playBtn" onclick="togglePlay()">
+    <span class="rdot rd-i" id="rdot"></span>
+    <span id="playLbl">Start simulation</span>
+   </button>
+  </div>
+
+  <div class="spill sp-s" id="spill">
+   <span class="sdot sds" id="sdot"></span>
+   <span id="stxt">Grid is stable — supply matched to demand</span>
+  </div>
+
+  <div class="body">
+   <div class="lcol">
+    <div>
+     <div class="sec-lbl">Solar array</div>
+     <button class="wbtn wb-sun on" id="bSun" onclick="setW('Sunny')"><span style="font-size:15px">☀</span> Sunny</button>
+     <button class="wbtn wb-cloud" id="bCloud" onclick="setW('Cloudy')"><span style="font-size:15px">☁</span> Cloudy</button>
+     <button class="wbtn wb-storm" id="bStorm" onclick="setW('Monsoon Storm')"><span style="font-size:15px">⛈</span> Monsoon storm</button>
+    </div>
+    <div>
+     <div class="sec-lbl">City event</div>
+     <div class="evgrid">
+      <button class="evbtn on-n" id="bNorm" onclick="setEv('Normal')">Normal</button>
+      <button class="evbtn" id="bCsk" onclick="setEv('CSK Match')"><span style="font-size:12px">🏆</span>CSK</button>
+      <button class="evbtn" id="bDiw" onclick="setEv('Diwali Night')"><span style="font-size:12px">✨</span>Diwali</button>
+      <button class="evbtn" id="bFac" onclick="setEv('Factory Shift')"><span style="font-size:12px">🏭</span>Industry</button>
+     </div>
+    </div>
+    <div class="timebox">
+     <div class="tlbl">System time</div>
+     <div class="tval" id="tval">12:00</div>
+    </div>
+   </div>
+
+   <div class="rcol">
+    <div class="ctile">
+     <div class="ch-hdr">
+      <span class="ch-ttl">Live telemetry</span>
+      <div class="legend">
+       <div class="leg"><div class="leg-line" style="background:#ff375f"></div>Demand</div>
+       <div class="leg"><div class="leg-line" style="background:#30d158"></div>Supply</div>
+      </div>
+     </div>
+     <canvas id="chart" width="600" height="160" style="width:100%;height:160px;display:block"></canvas>
+    </div>
+
+    <div class="mets">
+     <div class="met"><div class="mlbl">Demand</div><div class="mval mv-d" id="mD">400</div></div>
+     <div class="met"><div class="mlbl">Supply</div><div class="mval mv-s" id="mS">400</div></div>
+     <div class="met"><div class="mlbl">Delta</div><div class="mval mv-ok" id="mDelta">+0</div></div>
+    </div>
+
+    <div class="ctrl" id="ctrl">
+     <!-- AI OVERLAY with dismiss -->
+     <div class="ai-ovl" id="aiOvl" style="display:none">
+      <div class="ai-ico">🤖</div>
+      <div class="ai-badge"><span class="sdot sds"></span>AI override active</div>
+      <div class="ai-sub">Autonomously balancing grid loads</div>
+      <button class="ai-dismiss" onclick="disableAI()">
+        ✕ &nbsp;Disable AI — take manual control
+      </button>
+     </div>
+
+     <div class="ctrl-hdr">
+      <span class="ctrl-ttl">Manual control</span>
+      <div class="togrow">
+       <span class="toglbl">AI assist</span>
+       <div class="tog" id="aiTog" onclick="toggleAI()"><div class="tog-t"></div></div>
+      </div>
+     </div>
+
+     <div class="bar-row"><span>Mismatch</span><span id="misPct">0%</span></div>
+     <div class="bar-track"><div class="bar-fill" id="bFill" style="width:0%;background:#30d158"></div></div>
+
+     <div class="sup-row">
+      <span class="sr-d">Req <span id="cD">400</span> MW</span>
+      <span class="sr-s">Sup <span id="cS">400</span> MW</span>
+     </div>
+
+     <!-- SLIDER WITH SCALE -->
+     <div class="slider-wrap" id="sliderWrap">
+       <!-- red demand marker -->
+       <div class="demand-marker" id="demMarker" style="left:40%"></div>
+       <input type="range" class="sl" id="supSl" min="0" max="1000" step="10" value="400" oninput="onSl(this.value)">
+       <!-- scale ticks -->
+       <div class="scale">
+         <div class="scale-item"><div class="scale-tick"></div><div class="scale-lbl">0</div></div>
+         <div class="scale-item"><div class="scale-tick"></div><div class="scale-lbl">100</div></div>
+         <div class="scale-item"><div class="scale-tick"></div><div class="scale-lbl">200</div></div>
+         <div class="scale-item"><div class="scale-tick"></div><div class="scale-lbl">300</div></div>
+         <div class="scale-item"><div class="scale-tick"></div><div class="scale-lbl">400</div></div>
+         <div class="scale-item"><div class="scale-tick"></div><div class="scale-lbl">500</div></div>
+         <div class="scale-item"><div class="scale-tick"></div><div class="scale-lbl">600</div></div>
+         <div class="scale-item"><div class="scale-tick"></div><div class="scale-lbl">700</div></div>
+         <div class="scale-item"><div class="scale-tick"></div><div class="scale-lbl">800</div></div>
+         <div class="scale-item"><div class="scale-tick"></div><div class="scale-lbl">900</div></div>
+         <div class="scale-item"><div class="scale-tick"></div><div class="scale-lbl">1000</div></div>
+       </div>
+     </div>
+
+     <div class="sl-hint">Drag to the red marker — align supply with demand</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+var playing=false,aiOn=false,weather='Sunny',ev='Normal';
+var t=12,sup=400,dem=400,ivl=null,lastSt='stable';
+var dArr=Array(24).fill(400),sArr=Array(24).fill(400);
+
+var canvas=document.getElementById('chart');
+var cx=canvas.getContext('2d');
+
+function drawChart(){
+  var W=canvas.offsetWidth||600;
+  var H=160;
+  canvas.width=W;canvas.height=H;
+  var pad={l:28,r:12,t:8,b:24};
+  var cw=W-pad.l-pad.r,ch=H-pad.t-pad.b;
+  var n=24,minV=0,maxV=1000;
+  cx.clearRect(0,0,W,H);
+
+  cx.strokeStyle='rgba(255,255,255,0.05)';cx.lineWidth=1;
+  [0,250,500,750,1000].forEach(function(v){
+    var y=pad.t+ch-(v/maxV)*ch;
+    cx.beginPath();cx.moveTo(pad.l,y);cx.lineTo(pad.l+cw,y);cx.stroke();
+    cx.fillStyle='rgba(255,255,255,0.22)';cx.font='10px -apple-system,sans-serif';cx.textAlign='right';
+    cx.fillText(v,pad.l-4,y+3.5);
+  });
+
+  cx.fillStyle='rgba(255,255,255,0.22)';cx.font='10px -apple-system,sans-serif';cx.textAlign='center';
+  [0,6,12,18,23].forEach(function(i){
+    var x=pad.l+i/(n-1)*cw;
+    cx.fillText(((t-23+i+24)%24)+':00',x,H-4);
+  });
+
+  function drawLine(arr,color,fillColor){
+    cx.beginPath();
+    arr.forEach(function(v,i){
+      var x=pad.l+i/(n-1)*cw,y=pad.t+ch-(v/maxV)*ch;
+      if(i===0)cx.moveTo(x,y);else cx.lineTo(x,y);
+    });
+    var grad=cx.createLinearGradient(0,pad.t,0,pad.t+ch);
+    grad.addColorStop(0,fillColor);grad.addColorStop(1,'rgba(0,0,0,0)');
+    var p=new Path2D();
+    arr.forEach(function(v,i){
+      var x=pad.l+i/(n-1)*cw,y=pad.t+ch-(v/maxV)*ch;
+      if(i===0)p.moveTo(x,y);else p.lineTo(x,y);
+    });
+    p.lineTo(pad.l+cw,pad.t+ch);p.lineTo(pad.l,pad.t+ch);p.closePath();
+    cx.save();cx.fillStyle=grad;cx.fill(p);cx.restore();
+    cx.strokeStyle=color;cx.lineWidth=2;cx.lineJoin='round';cx.stroke();
+  }
+  drawLine(dArr,'#ff375f','rgba(255,55,95,0.12)');
+  drawLine(sArr,'#30d158','rgba(48,209,88,0.12)');
+
+  function dot(arr,color){
+    var v=arr[arr.length-1],x=pad.l+cw,y=pad.t+ch-(v/maxV)*ch;
+    cx.beginPath();cx.arc(x,y,4,0,Math.PI*2);cx.fillStyle=color;cx.fill();
+    cx.beginPath();cx.arc(x,y,7,0,Math.PI*2);cx.strokeStyle=color;cx.lineWidth=1.5;cx.globalAlpha=0.35;cx.stroke();cx.globalAlpha=1;
+  }
+  dot(dArr,'#ff375f');dot(sArr,'#30d158');
+}
+
+function updateDemandMarker(){
+  var marker=document.getElementById('demMarker');
+  var wrap=document.getElementById('sliderWrap');
+  var W=wrap.offsetWidth;
+  var thumbHalf=11; /* half of 22px thumb */
+  var trackW=W-thumbHalf*2;
+  var pct=dem/1000;
+  var px=thumbHalf+pct*trackW;
+  marker.style.left=(px-1)+'px'; /* -1 to center the 2px bar */
+}
+
+function calcDem(ts,w,e){
+  var d=400;
+  if(ts>=12&&ts<16)d-=100;
+  if(ts>=17&&ts<=21)d+=300;
+  if(w==='Cloudy')d+=150;
+  if(w==='Monsoon Storm')d+=350;
+  if(e==='CSK Match')d+=250;
+  if(e==='Diwali Night')d+=350;
+  if(e==='Factory Shift')d+=200;
+  return Math.round(d+Math.random()*60-30);
+}
+
+function render(){
+  var ab=Math.abs(dem-sup);
+  var st=ab>150?'blackout':ab>50?'warning':'stable';
+  if(st!==lastSt){
+    lastSt=st;
+    document.getElementById('spill').className='spill '+(st==='stable'?'sp-s':st==='warning'?'sp-w':'sp-b');
+    document.getElementById('sdot').className='sdot '+(st==='stable'?'sds':st==='warning'?'sdw':'sdb');
+    document.getElementById('stxt').textContent=st==='stable'?'Grid is stable — supply matched to demand':st==='warning'?'Supply mismatch — adjust the slider to balance':'Critical imbalance — grid blackout imminent!';
+  }
+  document.getElementById('tval').textContent=t+':00';
+  document.getElementById('mD').textContent=dem;
+  document.getElementById('mS').textContent=sup;
+  var delta=sup-dem;
+  var de=document.getElementById('mDelta');
+  de.textContent=(delta>=0?'+':'')+delta;
+  de.className='mval '+(ab>150?'mv-bd':ab>50?'mv-wn':'mv-ok');
+  document.getElementById('cD').textContent=dem;
+  document.getElementById('cS').textContent=sup;
+  document.getElementById('supSl').value=sup;
+  var pct=Math.min(100,Math.round(ab/10));
+  document.getElementById('misPct').textContent=pct+'%';
+  var f=document.getElementById('bFill');
+  f.style.width=pct+'%';
+  f.style.background=ab>150?'#ff453a':ab>50?'#ff9f0a':'#30d158';
+  drawChart();
+  updateDemandMarker();
+}
+
+function tick(){
+  t=t>=23?0:t+1;
+  dem=calcDem(t,weather,ev);
+  if(aiOn)sup=Math.round(dem+Math.random()*50-25);
+  dArr.push(dem);dArr.shift();
+  sArr.push(sup);sArr.shift();
+  render();
+}
+
+function togglePlay(){
+  playing=!playing;
+  document.getElementById('rdot').className='rdot '+(playing?'rd-r':'rd-i');
+  document.getElementById('playLbl').textContent=playing?'Stop simulation':'Start simulation';
+  document.getElementById('playBtn').className='playbtn'+(playing?' halt':'');
+  if(playing)ivl=setInterval(tick,600);else clearInterval(ivl);
+}
+
+function enableAI(){
+  aiOn=true;
+  document.getElementById('aiTog').className='tog on';
+  document.getElementById('aiOvl').style.display='flex';
+  document.getElementById('supSl').disabled=true;
+}
+
+function disableAI(){
+  aiOn=false;
+  document.getElementById('aiTog').className='tog';
+  document.getElementById('aiOvl').style.display='none';
+  document.getElementById('supSl').disabled=false;
+}
+
+function toggleAI(){
+  if(aiOn)disableAI();else enableAI();
+}
+
+function setW(w){
+  weather=w;
+  document.getElementById('bSun').className='wbtn wb-sun'+(w==='Sunny'?' on':'');
+  document.getElementById('bCloud').className='wbtn wb-cloud'+(w==='Cloudy'?' on':'');
+  document.getElementById('bStorm').className='wbtn wb-storm'+(w==='Monsoon Storm'?' on':'');
+}
+function setEv(e){
+  ev=e;
+  document.getElementById('bNorm').className='evbtn'+(e==='Normal'?' on-n':'');
+  document.getElementById('bCsk').className='evbtn'+(e==='CSK Match'?' on-c':'');
+  document.getElementById('bDiw').className='evbtn'+(e==='Diwali Night'?' on-d':'');
+  document.getElementById('bFac').className='evbtn'+(e==='Factory Shift'?' on-f':'');
+}
+function onSl(v){sup=parseInt(v);render();}
+
+window.addEventListener('resize',function(){drawChart();updateDemandMarker()});
+window.addEventListener('load',function(){render()});
+</script>
+</body>
+</html>
